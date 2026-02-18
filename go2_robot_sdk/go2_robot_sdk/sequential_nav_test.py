@@ -56,16 +56,25 @@ class SequentialNavTest(Node):
         return True
 
     def run_sequence(self):
-        #Forward 2 meters
-        self.send_goal(self.make_pose(1.0, 0.0, 0.0))
-
-        #Rotate 180 degrees in place
-        self.send_goal(self.make_pose(1.0, 0.0, math.pi))
-
-        time.sleep(2.0)
-
-        #return 2 meters
-        self.send_goal(self.make_pose(0.0, 0.0, math.pi))
+        i = 0
+        for i in range (0,2):
+            self.send_goal(self.make_pose(-1.61775, 17.2127, 1.70432)) #main entrance
+            time.sleep(1.0)
+            self.send_goal(self.make_pose(9.57915, 19.4981, -1.21812)) #front main entrance
+            time.sleep(1.0)
+            self.send_goal(self.make_pose(-1.61775, 17.2127, 2.36622)) #main entrance
+            time.sleep(1.0)
+            self.send_goal(self.make_pose(2.27953, -1.53849, -1.41637)) #second hall
+            time.sleep(1.0)
+            self.send_goal(self.make_pose(12.5844, 1.70121, -1.21812)) #front second entrance
+            time.sleep(1.0)
+            self.send_goal(self.make_pose(2.27953, -1.53849, 2.36622)) #second hall
+            time.sleep(1.0)
+            
+        
+        #self.send_goal(self.make_pose(20.0, 20.0, math.pi))
+        #time.sleep(1.0)
+        #self.send_goal(self.make_pose(15.0, 15.0, math.pi))
 
 def main():
     rclpy.init()
@@ -74,4 +83,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
 
