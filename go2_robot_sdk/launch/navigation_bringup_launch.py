@@ -73,7 +73,7 @@ def generate_launch_description():
             package='tf2_ros',
             executable='static_transform_publisher',
             name='base_to_laser_tf',
-            arguments=['0.2', '0', '0.1', '0', '0', '0', 'base_link', 'laser'],
+            arguments=['0.2', '0', '0.1', '3.1415926535', '0', '0', 'base_link', 'laser'],
         ),
         
         # Initial map to odom transform
@@ -125,10 +125,24 @@ def generate_launch_description():
             )
         ]
     )
+    #LiDAR filter
+    filterer_node = Node(
+        package='go2_robot_sdk',
+        executable='scan_angle_filter',
+        name='scan_angle_filter',
+        output='screen'
+    )#
+    #alarm script
+    alarm_node = Node(
+        package='go2_robot_sdk',
+        executable='wip_main',
+        name='wip_main',
+        output='screen'
+    )
     
     # Combine all components
     return LaunchDescription(
         launch_args +
         core_nodes +
-        [lidar_launch, nav_launch, initial_pose_timer, controller_node]
+        [lidar_launch, nav_launch, initial_pose_timer, controller_node, filterer_node, alarm_node]
     )

@@ -1,6 +1,3 @@
-# Minimal mapping launch file - optimized for SLAM with external 2D LiDAR
-# Usage: ros2 launch go2_robot_sdk mapping_minimal.launch.py
-
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -28,8 +25,6 @@ def generate_launch_description():
         'twist_mux': os.path.join(package_dir, 'config', 'twist_mux.yaml'),
         'sllidar_launch': os.path.join(sllidar_package_dir, 'launch', 'sllidar_s3_launch.py'),
     }
-
-    print(f"Minimal mapping stack")
 
     # Launch arguments
     use_sim_time = LaunchConfiguration('use_sim_time', default='false')
@@ -74,7 +69,7 @@ def generate_launch_description():
             package='tf2_ros',
             executable='static_transform_publisher',
             name='static_transform_publisher',
-            arguments=['0.2', '0', '0.1', '0', '0', '0', 'base_link', 'laser'],
+            arguments=['0.2', '0', '0.1', '3.1415926535', '0', '0', 'base_link', 'laser'],
         ),
     ]
 
@@ -96,9 +91,18 @@ def generate_launch_description():
         }.items(),
     )
 
+    #LiDAR filter
+    filterer_node = Node(
+        package='go2_robot_sdk',
+        executable='scan_angle_filter',
+        name='scan_angle_filter',
+        output='screen'
+    )
+
+
     # Combine all components
     return LaunchDescription(
         launch_args +
         core_nodes +
-        [lidar_launch, slam_launch]  # Combine them in a list
+        [lidar_launch, slam_launch, filterer_node]
     )

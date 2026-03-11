@@ -57,18 +57,14 @@ class SequentialNavTest(Node):
 
     def run_sequence(self):
         i = 0
-        for i in range (0,2):
-            self.send_goal(self.make_pose(-1.61775, 17.2127, 1.70432)) #main entrance
+        for i in range (0,3):
+            self.send_goal(self.make_pose(-46.2362, 73.379, -1.29229)) #main entrance
             time.sleep(1.0)
-            self.send_goal(self.make_pose(9.57915, 19.4981, -1.21812)) #front main entrance
+            self.send_goal(self.make_pose(-51.2816, 68.0833, -3.08686)) #front main entrance
             time.sleep(1.0)
-            self.send_goal(self.make_pose(-1.61775, 17.2127, 2.36622)) #main entrance
+            self.send_goal(self.make_pose(-55.4247, 72.4208, 1.56608)) #main entrance
             time.sleep(1.0)
-            self.send_goal(self.make_pose(2.27953, -1.53849, -1.41637)) #second hall
-            time.sleep(1.0)
-            self.send_goal(self.make_pose(12.5844, 1.70121, -1.21812)) #front second entrance
-            time.sleep(1.0)
-            self.send_goal(self.make_pose(2.27953, -1.53849, 2.36622)) #second hall
+            self.send_goal(self.make_pose(-50.5007, 77.558, -0.357111)) #second hall
             time.sleep(1.0)
             
         

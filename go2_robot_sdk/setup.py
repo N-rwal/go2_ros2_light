@@ -41,6 +41,8 @@ setup(
             'initial_pose_pub = go2_robot_sdk.initial_pose_pub:main',
             'sequential_nav_test = go2_robot_sdk.sequential_nav_test:main',
             'nav_controller = go2_robot_sdk.nav_controller:main',
+            'scan_angle_filter = go2_robot_sdk.scan_angle_filter:main',
+            'wip_main = go2_robot_sdk.wip_main:main',
         ],
     },
 )
